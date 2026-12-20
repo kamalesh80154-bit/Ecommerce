@@ -71,7 +71,13 @@ export function LoginPage() {
     <AuthShell
       title="Sign In"
       subtitle="Enter your account credentials to continue."
-      footer={<>New customer? <Link to="/register" className="fw-bold">Create an account</Link></>}
+      footer={
+        <>
+          New customer? <Link to="/register" className="fw-bold">Create an account</Link>
+          <span className="mx-2 text-secondary">·</span>
+          <Link to="/neon-signup" className="fw-semibold">Neon Auth</Link>
+        </>
+      }
     >
       <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
         {error && <div className="alert alert-danger small py-2 mb-0">{error}</div>}
@@ -130,7 +136,13 @@ export function RegisterPage() {
     <AuthShell
       title="Create Account"
       subtitle="Register as a customer to place orders, track shipments, and save addresses."
-      footer={<>Already have an account? <Link to="/login" className="fw-bold">Sign in</Link></>}
+      footer={
+        <>
+          Already have an account? <Link to="/login" className="fw-bold">Sign in</Link>
+          <span className="mx-2 text-secondary">·</span>
+          <Link to="/neon-signup" className="fw-semibold">Quick Neon Email Sign-Up</Link>
+        </>
+      }
     >
       <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
         {error && <div className="alert alert-danger small py-2 mb-0">{error}</div>}

@@ -49,6 +49,9 @@ const ResetPasswordPage = lazy(() =>
 const VerifyEmailPage = lazy(() =>
   import("./pages/auth/AuthPages").then((m) => ({ default: m.VerifyEmailPage }))
 );
+const NeonAuthPage = lazy(() =>
+  import("./pages/auth/NeonAuthPage").then((m) => ({ default: m.NeonAuthPage }))
+);
 
 const AccountLayout = lazy(() =>
   import("./pages/account/AccountLayout").then((m) => ({ default: m.AccountLayout }))
@@ -145,6 +148,7 @@ export default function App() {
                       element={<LazyRoute><OrderConfirmationPage /></LazyRoute>}
                     />
                     <Route path="/verify-email" element={<LazyRoute><VerifyEmailPage /></LazyRoute>} />
+                    <Route path="/neon-signup" element={<LazyRoute><NeonAuthPage /></LazyRoute>} />
 
                     {/* Guest-Only Auth Routes */}
                     <Route element={<GuestOnlyRoute />}>
