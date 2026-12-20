@@ -147,11 +147,17 @@ const envSchema = z
           message: "Production JWT_REFRESH_SECRET must be at least 32 characters and non-default",
         });
       }
-      if (!data.RAZORPAY_KEY_ID || !data.RAZORPAY_KEY_SECRET || !data.RAZORPAY_WEBHOOK_SECRET) {
+      const razorpayCount = [
+        data.RAZORPAY_KEY_ID,
+        data.RAZORPAY_KEY_SECRET,
+        data.RAZORPAY_WEBHOOK_SECRET,
+      ].filter(Boolean).length;
+      if (razorpayCount > 0 && razorpayCount < 3) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["RAZORPAY_KEY_ID"],
-          message: "Razorpay credentials and webhook secret are required in production",
+          message:
+            "Partial Razorpay configuration detected: provide all of RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, and RAZORPAY_WEBHOOK_SECRET",
         });
       }
     }
